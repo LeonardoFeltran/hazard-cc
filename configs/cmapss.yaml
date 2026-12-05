@@ -1,0 +1,43 @@
+# C-MAPSS turbofan engines (NASA). Paths are relative to the repository root.
+# Grid of the paper: datasets FD001-FD004, informative fraction pi in {0, 0.25, 0.5, 0.75, 1},
+# censoring rates {0, 0.3, 0.5, 0.7, 0.9} (rate 0 only with pi = 0), 10 seeds. See scripts/run_grid.sh.
+data:
+  source: cmapss
+  dataset_id: FD001
+  data_dir: data/cmapss
+
+validation_fraction: 0.1      # validation units, drawn per seed before censoring (never censored)
+
+# Censoring simulation (hazardcc.data.apply_mixed_censoring): an exact fraction pi * p of the training units is
+# censored in the last `censoring_window` cycles before failure (informative); the rest of the censoring is
+# independent of the failure time, calibrated for an expected total rate p.
+censoring_rates: [0, 0.3, 0.5, 0.7, 0.9]
+informative_fraction: 1.0
+censoring_window: 50
+
+seeds: [42, 5130, 65884, 321561, 9966532, 942715, 318520, 704839, 526194, 183947]
+methods: [mse, survloss, hazard, hazard_cc, clayton, frank, dcsurvival]
+
+model:
+  max_rul: 125                # RUL cap and horizon (cycles)
+  bin_width: 5                # width of the discrete time bins (25 bins)
+  min_landmark: 5             # landmarks are drawn uniformly in [min_landmark, r - min_rul]
+  min_rul: 3
+  landmarks_per_unit: 20      # landmarks per unit and epoch
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  attention: additive
+  attention_size: 32
+  learning_rate: 0.0005
+
+training:
+  epochs: 500
+  batch_size: 32
+  patience: 50
+  min_epochs: 250             # early stopping cannot stop before this epoch
+
+execution:
+  device: cuda                # results of the paper were obtained on a GPU
+  max_workers: 10             # parallel (rate, seed) jobs
+  threads_per_worker: 2       # torch threads per job when device is cpu

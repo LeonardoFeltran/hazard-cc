@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# datasets (see README) and generated outputs
+data/
+runs/
+results/
+figures/
