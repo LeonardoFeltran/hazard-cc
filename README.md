@@ -51,12 +51,3 @@ rate 0 (no censoring) does not depend on π, it only needs to be run once.
 
 All methods of a (rate, seed) job start from the same seed. Results may differ slightly on other GPUs or
 with other library versions.
-
-## Citation
-
-```bibtex
-@inproceedings{hazardcc,
-  title = {Hazard-CC: Modeling the Censoring Hazard as a Competing Risk for Remaining Useful Life Estimation},
-  note  = {to appear}
-}
-```
